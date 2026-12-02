@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Walimatul Khitan - Azka Zafran Alfirdaus</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Memanggil Library Supabase JS -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        emerald: { 900: '#042f24', 950: '#021f18' },
+                        gold: { 200: '#f5e4b8', 300: '#ebd086', 400: '#dfb654', 500: '#d4af37', 600: '#b58d24' }
+                    },
+                    fontFamily: {
+                        cinzel: ['"Cinzel"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        arabic: ['"Amiri"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .islamic-pattern {
+            background-color: #021f18;
+            background-image: radial-gradient(rgba(212, 175, 55, 0.08) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #fbf5e5 0%, #dfb654 50%, #b58d24 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .gold-border-glow {
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.2), inset 0 0 15px rgba(212, 175, 55, 0.1);
+        }
+    </style>
+</head>
+<body class="islamic-pattern text-gold-200 font-sans antialiased selection:bg-gold-500 selection:text-emerald-950">
+
+    <main class="max-w-lg mx-auto min-h-screen bg-emerald-950/95 border-x border-gold-500/20 shadow-2xl pb-16">
+        
+        <!-- 1. SAMPUL & FOTO ANAK -->
+        <section class="px-6 pt-12 pb-10 text-center space-y-4">
+            <p class="font-arabic text-2xl text-gold-300">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</p>
+            
+            <p class="text-xs uppercase tracking-[0.25em] text-gold-300 font-medium">Undangan Tasyakuran Khitanan</p>
+            <p class="text-xs text-slate-300 max-w-xs mx-auto leading-relaxed">
+                Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud mengadakan Tasyakuran Khitanan
+            </p>
+
+            <!-- Foto Anak dengan Bingkai Emas Mengkilap -->
+            <div class="relative my-6 mx-auto w-44 h-52 p-1.5 rounded-t-full rounded-2xl bg-gradient-to-b from-gold-300 via-gold-500 to-gold-600 shadow-xl gold-border-glow">
+                <div class="w-full h-full rounded-t-full rounded-xl overflow-hidden bg-emerald-900">
+                    <!-- Ganti link src dengan foto anak kamu -->
+                    <img src="zafran.jpg" alt="Azka Zafran Alfirdaus" class="w-full h-full object-cover">
+
+                </div>
+            </div>
+
+            <h1 class="font-cinzel text-2xl sm:text-3xl font-bold text-gold-gradient tracking-wide">
+                Azka Zafran Alfirdaus
+            </h1>
+            <p class="text-xs font-semibold text-gold-300 uppercase tracking-widest">Putra ke 2</p>
+            <p class="text-xs text-slate-300 pt-1">Bapak Huddi Susilo &amp; Ibu Siti Khasanah</p>
+        </section>
+
+        <div class="h-[1px] w-3/4 mx-auto bg-gradient-to-r from-transparent via-gold-500/50 to-transparent my-2"></div>
+
+        <!-- 2. DOA KHITAN -->
+        <section class="px-6 py-8 text-center">
+            <div class="p-6 rounded-3xl bg-emerald-900/60 border border-gold-500/30 gold-border-glow space-y-3">
+                <h2 class="font-cinzel text-lg font-bold text-gold-300">Doa Khitan</h2>
+                <p class="font-arabic text-xl text-gold-200 leading-loose" dir="rtl">
+                    اللَّهُمَّ طَهِّرْ قَلْبَهُ وَحَصِّنْ فَرْجَهُ وَاجْعَلْهُ مِنَ الصَّالِحِينَ
+                </p>
+                <p class="text-xs italic text-slate-300">
+                    "Ya Allah, sucikanlah hatinya, jagalah kehormatannya, dan jadikanlah ia termasuk golongan anak-anak yang saleh."
+                </p>
+            </div>
+        </section>
+
+        <!-- 3. ALAMAT & WAKTU -->
+        <section class="px-6 py-4 space-y-4 text-center">
+            <h2 class="font-cinzel text-xl font-bold text-gold-gradient">Waktu &amp; Tempat</h2>
+            <p class="text-xs text-slate-300">Yang Insya Allah akan dilaksanakan pada:</p>
+
+            <div class="p-5 rounded-2xl bg-emerald-900/70 border border-gold-500/30 text-left space-y-3 text-sm">
+                <div class="flex items-start gap-3">
+                    <i class="fa-regular fa-calendar text-gold-400 mt-1"></i>
+                    <div>
+                        <span class="text-xs text-gold-300 block">Hari &amp; Tanggal</span>
+                        <strong class="text-white">Minggu, 20 Desember 2026</strong>
+                    </div>
+                </div>
+                <div class="flex items-start gap-3">
+                    <i class="fa-regular fa-clock text-gold-400 mt-1"></i>
+                    <div>
+                        <span class="text-xs text-gold-300 block">Pukul</span>
+                        <strong class="text-white">10.00 WIB - Selesai</strong>
+                    </div>
+                </div>
+                <div class="flex items-start gap-3">
+                    <i class="fa-solid fa-location-dot text-gold-400 mt-1"></i>
+                    <div>
+                        <span class="text-xs text-gold-300 block">Tempat</span>
+                        <strong class="text-white">Dinar Elok Blok H6/7, Meteseh, Tembalang</strong>
+                    </div>
+                </div>
+            </div>
+
+            <a href="https://maps.google.com/?q=Dinar+Elok+Blok+H6/7+Meteseh+Tembalang" target="_blank" rel="noopener noreferrer" 
+               class="inline-block py-2.5 px-6 rounded-xl bg-gradient-to-r from-gold-600 via-gold-400 to-gold-600 text-emerald-950 font-bold text-xs uppercase tracking-wider shadow-lg hover:brightness-110 transition-all">
+                <i class="fa-solid fa-map-location-dot mr-1.5"></i> Share Lokasi
+            </a>
+        </section>
+
+        <div class="h-[1px] w-3/4 mx-auto bg-gradient-to-r from-transparent via-gold-500/50 to-transparent my-4"></div>
+
+        <!-- 4. TABEL / FORM KIRIM DOA (Tanpa Alamat/Hubungan) -->
+        <section class="px-6 py-6 space-y-4">
+            <div class="text-center space-y-1">
+                <h2 class="font-cinzel text-xl font-bold text-gold-gradient">Kirim Doa &amp; Ucapan</h2>
+                <p class="text-xs text-slate-300 leading-relaxed">
+                    Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu.
+                </p>
+            </div>
+
+            <form id="formDoa" class="p-6 rounded-3xl bg-emerald-900/80 border border-gold-500/40 space-y-4 shadow-xl">
+                <div>
+                    <label for="nama" class="block text-xs font-medium text-gold-300 mb-1.5">Nama Lengkap *</label>
+                    <input type="text" id="nama" required placeholder="Masukkan nama Anda..." 
+                           class="w-full px-4 py-3 rounded-xl bg-emerald-950 border border-gold-500/30 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-gold-400">
+                </div>
+
+                <div>
+                    <label for="pesan" class="block text-xs font-medium text-gold-300 mb-1.5">Doa &amp; Ucapan *</label>
+                    <textarea id="pesan" rows="4" required placeholder="Tuliskan doa terbaik untuk ananda..." 
+                              class="w-full px-4 py-3 rounded-xl bg-emerald-950 border border-gold-500/30 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-gold-400 resize-none"></textarea>
+                </div>
+
+                <button type="submit" id="btnKirim" 
+                        class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-gold-600 via-gold-400 to-gold-600 text-emerald-950 font-bold text-sm shadow-lg hover:brightness-110 transition-all flex items-center justify-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    <span>Kirim Doa Sekarang</span>
+                </button>
+            </form>
+
+            <div class="text-center pt-2">
+                <a href="doa.html" class="inline-flex items-center gap-2 text-xs font-semibold text-gold-300 hover:text-gold-400 underline underline-offset-4">
+                    <i class="fa-solid fa-comments"></i> Lihat Semua Doa yang Masuk →
+                </a>
+            </div>
+        </section>
+
+        <footer class="px-6 pt-6 text-center text-xs text-slate-400">
+            <p>Hormat Kami,</p>
+            <p class="font-serif font-semibold text-white mt-0.5">Bapak Huddi Susilo &amp; Ibu Siti Khasanah</p>
+        </footer>
+    </main>
+
+    <!-- SCRIPT INTEGRASI SUPABASE -->
+    <script>
+        // Ganti dengan Project URL dan Anon Key Supabase kamu
+        const SUPABASE_URL = 'https://PROJECT_ID_KAMU.supabase.co';
+        const SUPABASE_ANON_KEY = 'ANON_KEY_KAMU';
+
+        const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        const formDoa = document.getElementById('formDoa');
+        const btnKirim = document.getElementById('btnKirim');
+
+        formDoa.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const nama = document.getElementById('nama').value.trim();
+            const pesan = document.getElementById('pesan').value.trim();
+
+            if (!nama || !pesan) return;
+
+            btnKirim.disabled = true;
+            btnKirim.innerHTML = '<i class="fa-solid fa-spinner animate-spin"></i> Mengirim...';
+
+            // Menyimpan data ke tabel ucapan_khitan (Tanpa kolom alamat)
+            const { error } = await supabaseClient
+                .from('ucapan_khitan')
+                .insert([{ nama: nama, pesan: pesan }]);
+
+            if (error) {
+                alert('Gagal mengirim doa: ' + error.message);
+                btnKirim.disabled = false;
+                btnKirim.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Kirim Doa Sekarang';
+            } else {
+                // Jika berhasil, otomatis berpindah ke halaman doa.html
+                window.location.href = 'doa.html';
+            }
+        });
+    </script>
+</body>
+</html>
