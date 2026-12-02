@@ -65,9 +65,10 @@
             <!-- Foto Anak dengan Bingkai Emas Mengkilap -->
             <div class="relative my-6 mx-auto w-44 h-52 p-1.5 rounded-t-full rounded-2xl bg-gradient-to-b from-gold-300 via-gold-500 to-gold-600 shadow-xl gold-border-glow">
                 <div class="w-full h-full rounded-t-full rounded-xl overflow-hidden bg-emerald-900">
-                    <!-- Ganti link src dengan foto anak kamu -->
-                    <img src="zafran.jpg" alt="Azka Zafran Alfirdaus" class="w-full h-full object-cover">
-
+                    <!-- Ganti src dengan nama file foto lokal kamu, misal: foto-anak.jpg -->
+                    <img src="https://images.unsplash.com/photo-1543332164-6e82f355badc?q=80&w=400&auto=format&fit=crop" 
+                         alt="Azka Zafran Alfirdaus" 
+                         class="w-full h-full object-cover">
                 </div>
             </div>
 
@@ -93,12 +94,44 @@
             </div>
         </section>
 
-        <!-- 3. ALAMAT & WAKTU -->
+        <!-- 3. WAKTU & TEMPAT (PENGAJIAN & RESEPSI) -->
         <section class="px-6 py-4 space-y-4 text-center">
             <h2 class="font-cinzel text-xl font-bold text-gold-gradient">Waktu &amp; Tempat</h2>
             <p class="text-xs text-slate-300">Yang Insya Allah akan dilaksanakan pada:</p>
 
+            <!-- Jadwal Pengajian -->
             <div class="p-5 rounded-2xl bg-emerald-900/70 border border-gold-500/30 text-left space-y-3 text-sm">
+                <div class="border-b border-gold-500/20 pb-2 mb-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-gold-400">📖 Acara Pengajian</span>
+                </div>
+                <div class="flex items-start gap-3">
+                    <i class="fa-regular fa-calendar text-gold-400 mt-1"></i>
+                    <div>
+                        <span class="text-xs text-gold-300 block">Hari &amp; Tanggal</span>
+                        <strong class="text-white">Jumat, 18 Desember 2026</strong>
+                    </div>
+                </div>
+                <div class="flex items-start gap-3">
+                    <i class="fa-regular fa-clock text-gold-400 mt-1"></i>
+                    <div>
+                        <span class="text-xs text-gold-300 block">Pukul</span>
+                        <strong class="text-white">19.00 WIB - Selesai</strong>
+                    </div>
+                </div>
+                <div class="flex items-start gap-3">
+                    <i class="fa-solid fa-location-dot text-gold-400 mt-1"></i>
+                    <div>
+                        <span class="text-xs text-gold-300 block">Tempat</span>
+                        <strong class="text-white">Dinar Elok Blok H6/7, Meteseh, Tembalang, Semarang</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Jadwal Tasyakuran / Resepsi -->
+            <div class="p-5 rounded-2xl bg-emerald-900/70 border border-gold-500/30 text-left space-y-3 text-sm">
+                <div class="border-b border-gold-500/20 pb-2 mb-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-gold-400">🎉 Tasyakuran Khitanan</span>
+                </div>
                 <div class="flex items-start gap-3">
                     <i class="fa-regular fa-calendar text-gold-400 mt-1"></i>
                     <div>
@@ -117,12 +150,12 @@
                     <i class="fa-solid fa-location-dot text-gold-400 mt-1"></i>
                     <div>
                         <span class="text-xs text-gold-300 block">Tempat</span>
-                        <strong class="text-white">Dinar Elok Blok H6/7, Meteseh, Tembalang</strong>
+                        <strong class="text-white">Dinar Elok Blok H6/7, Meteseh, Tembalang, Semarang</strong>
                     </div>
                 </div>
             </div>
 
-            <a href="https://maps.google.com/?q=Dinar+Elok+Blok+H6/7+Meteseh+Tembalang" target="_blank" rel="noopener noreferrer" 
+            <a href="https://maps.google.com/?q=Dinar+Elok+Blok+H6/7+Meteseh+Tembalang+Semarang" target="_blank" rel="noopener noreferrer" 
                class="inline-block py-2.5 px-6 rounded-xl bg-gradient-to-r from-gold-600 via-gold-400 to-gold-600 text-emerald-950 font-bold text-xs uppercase tracking-wider shadow-lg hover:brightness-110 transition-all">
                 <i class="fa-solid fa-map-location-dot mr-1.5"></i> Share Lokasi
             </a>
@@ -130,7 +163,7 @@
 
         <div class="h-[1px] w-3/4 mx-auto bg-gradient-to-r from-transparent via-gold-500/50 to-transparent my-4"></div>
 
-        <!-- 4. TABEL / FORM KIRIM DOA (Tanpa Alamat/Hubungan) -->
+        <!-- 4. TABEL / FORM KIRIM DOA -->
         <section class="px-6 py-6 space-y-4">
             <div class="text-center space-y-1">
                 <h2 class="font-cinzel text-xl font-bold text-gold-gradient">Kirim Doa &amp; Ucapan</h2>
@@ -194,7 +227,6 @@
             btnKirim.disabled = true;
             btnKirim.innerHTML = '<i class="fa-solid fa-spinner animate-spin"></i> Mengirim...';
 
-            // Menyimpan data ke tabel ucapan_khitan (Tanpa kolom alamat)
             const { error } = await supabaseClient
                 .from('ucapan_khitan')
                 .insert([{ nama: nama, pesan: pesan }]);
@@ -204,7 +236,6 @@
                 btnKirim.disabled = false;
                 btnKirim.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Kirim Doa Sekarang';
             } else {
-                // Jika berhasil, otomatis berpindah ke halaman doa.html
                 window.location.href = 'doa.html';
             }
         });
